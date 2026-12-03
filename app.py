@@ -34,7 +34,7 @@ def create_app(config=None):
     )
     if config:
         app.config.update(config)
-    if not app.secret_key or app.secret_key == "replace_with_your_own_random_key":
+    if not app.secret_key or app.secret_key == "replace_with_your_generated_secret_key":
         raise RuntimeError("Set SECRET_KEY in .env before starting the app.")
     folder = app.config["DATA_FOLDER"]
     initialize(folder)
