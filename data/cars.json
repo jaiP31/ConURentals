@@ -1,0 +1,7 @@
+[
+  {"id": 1, "name": "Toyota Corolla", "category": "Compact", "seats": 5, "rate": 12, "icon": "🚗", "image": "corolla.jpg"},
+  {"id": 2, "name": "Honda Pilot", "category": "7-Seater", "seats": 7, "rate": 22, "icon": "🚙", "image": "pilot.jpg"},
+  {"id": 3, "name": "Ford Ranger", "category": "Pickup", "seats": 5, "rate": 20, "icon": "🛻", "image": "ranger.jpg"},
+  {"id": 4, "name": "Toyota Prius", "category": "Eco-Friendly", "seats": 5, "rate": 14, "icon": "🚘", "image": "prius.jpg"},
+  {"id": 5, "name": "Toyota Camry", "category": "Long-Range", "seats": 5, "rate": 18, "icon": "🚗", "image": "camry.jpg"}
+]

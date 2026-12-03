@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConURentals | Student Car Rentals</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+  <!-- Navigation: links switch between sections without reloading. -->
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="logo" href="#home" data-page="home">ConU<span>Rentals</span></a>
+      <div class="nav-links">
+        <a href="#home" data-page="home">Home</a>
+        <a href="#cars" data-page="cars">Browse Cars</a>
+        <a href="#account" data-page="account">My Bookings</a>
+        <a href="#login" data-page="login" id="loginLink">Log In</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <noscript><p class="notice">Please enable JavaScript to use ConURentals.</p></noscript>
+    <p id="siteMessage" class="message" role="status" hidden></p>
+
+
+    <!-- Homepage -->
+    <section id="home" class="page">
+      <div class="hero">
+        <h1>Need a car for a few hours?</h1>
+        <p>ConURentals helps Concordia students find cars for errands, moving, and weekend trips. Choose a car and reserve the hours you need.</p>
+        <a href="#cars" data-page="cars" class="btn">Browse Cars</a>
+        <a href="#signup" data-page="signup" class="btn secondary">Create Account</a>
+      </div>
+      <h2>How it works</h2>
+      <div class="steps">
+        <div><h3>1. Pick a car</h3><p>Choose the vehicle that fits your trip.</p></div>
+        <div><h3>2. Choose your time</h3><p>See an estimated price by the hour.</p></div>
+        <div><h3>3. Reserve</h3><p>Licence checks and payment happen at pickup.</p></div>
+      </div>
+    </section>
+
+
+    <!-- Browse and sort the cars -->
+    <section id="cars" class="page" hidden>
+      <div class="heading-row">
+        <div><h1>Browse Cars</h1><p>Choose a vehicle and rental times. Availability is checked when reserving.</p></div>
+        <div class="car-sort">
+          <label for="carSort">Sort</label>
+          <select id="carSort">
+            <option value="all">All</option>
+            <option value="price-asc">Price low to high</option>
+            <option value="price-desc">Price high to low</option>
+            <option value="seats-asc">Passengers low to high</option>
+            <option value="seats-desc">Passengers high to low</option>
+          </select>
+        </div>
+      </div>
+      <p id="carCount" class="small" role="status"></p>
+      <div id="carGrid" class="car-grid"></div>
+    </section>
+
+
+    <!-- A single car's details and rental form -->
+    <section id="details" class="page" hidden>
+      <a href="#cars" data-page="cars">← Back to cars</a>
+      <div class="details-layout">
+        <div class="panel">
+          <div id="detailIcon" class="large-icon">🚗</div>
+          <h1 id="detailName"></h1>
+          <p id="detailCategory"></p>
+          <p id="detailSeats"></p>
+          <h2 id="detailRate"></h2>
+        </div>
+        <form id="bookingForm" class="panel">
+          <h2 id="bookingTitle">Choose rental times</h2>
+          <label for="startTime">Pickup date and time</label>
+          <input id="startTime" type="datetime-local" required>
+          <label for="endTime">Return date and time</label>
+          <input id="endTime" type="datetime-local" required>
+          <p id="estimate" class="estimate">Estimated total: —</p>
+          <p class="small">Times use your device’s local timezone. Estimate only. Payment and licence verification take place in person.</p>
+          <p id="bookingMessage" class="message" role="status"></p>
+          <button id="reserveButton" class="btn" type="submit">Reserve</button>
+        </form>
+      </div>
+    </section>
+
+
+    <!-- Signup: HTML validation gives quick feedback; Flask validates again. -->
+    <section id="signup" class="page form-page" hidden>
+      <h1>Create an Account</h1>
+      <form id="signupForm" class="panel">
+        <label for="signupName">Full name</label>
+        <input id="signupName" type="text" maxlength="100" autocomplete="name" required>
+        <label for="signupEmail">Email</label>
+        <input id="signupEmail" type="email" maxlength="254" autocomplete="email" required>
+        <label for="signupPassword">Password</label>
+        <input autocomplete="new-password" id="signupPassword" type="password" minlength="8" maxlength="128" required>
+        <label for="confirmPassword">Confirm password</label>
+        <!-- Minimum 8 characters for password -->
+        <input autocomplete="new-password" id="confirmPassword" type="password" minlength="8" maxlength="128" required>
+        <p id="signupMessage" class="message" role="status"></p>
+        <button class="btn" type="submit">Sign Up</button>
+      </form>
+      <p>Already have an account? <a href="#login" data-page="login">Log in</a>.</p>
+      <p class="small">Your password is hashed on the server. Use a fictional account for this course prototype.</p>
+    </section>
+
+
+    <!-- Login: credentials are checked by the Flask server. -->
+    <section id="login" class="page form-page" hidden>
+      <h1>Log In</h1>
+      <form id="loginForm" class="panel">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" maxlength="254" autocomplete="email" required>
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" maxlength="128" autocomplete="current-password" required>
+        <p id="loginMessage" class="message" role="status"></p>
+        <button class="btn" type="submit">Log In</button>
+      </form>
+      <p>New here? <a href="#signup" data-page="signup">Create an account</a>.</p>
+      <p class="small">Use the email and password you registered with.</p>
+    </section>
+
+
+    <!-- Account dashboard: owned reservations, shared rides and invitations -->
+    <section id="account" class="page" hidden>
+      <div class="heading-row">
+        <div><h1>My Bookings</h1><p id="welcomeText"></p></div>
+        <div class="actions">
+          <button id="refreshBookings" type="button" class="btn secondary">Refresh Bookings</button>
+          <button id="logoutButton" type="button" class="btn secondary">Log Out</button>
+        </div>
+      </div>
+      <!-- Pickup address and instructions on the left; map on the right. -->
+      <div class="notice pickup-notice">
+        <div class="pickup-instructions">
+          <h3>Pickup Location</h3>
+          <p>1455 Boulevard De Maisonneuve Ouest<br>Montréal, QC H3G 1M8</p>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=1455+Boulevard+De+Maisonneuve+Ouest+Montreal+QC+H3G+1M8"
+             target="_blank" rel="noopener noreferrer">Get Directions</a>
+          <p>Valid driver's licence and Concordia ID required. Pay at the counter with cash, debit and credit.</p>
+          <p>Manage your own reservations or join a ride as an invited passenger.</p>
+        </div>
+        <div class="pickup-location">
+          <!-- Google Maps shared embed; no API key is needed. -->
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d831.445443680617!2d-73.57946470004677!3d45.49723457271625!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cc91a6a8799deb5%3A0x1ca01f129dc2ef02!2s1455%20Blvd.%20De%20Maisonneuve%20Ouest%2C%20Montreal%2C%20QC%20H3G%201M8!5e0!3m2!1sen!2sca!4v1796282621475!5m2!1sen!2sca"
+            title="ConURentals pickup location"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin">
+          </iframe>
+        </div>
+      </div>
+      <p id="accountMessage" class="message" role="status"></p>
+      <h2>My reservations — main driver</h2>
+      <div id="bookingList"></div>
+      <h2>Shared rides — passenger</h2>
+      <div id="sharedList"></div>
+      <h2>Pending invitations</h2>
+      <div id="invitationList"></div>
+      <a href="#cars" data-page="cars" class="btn">Book Another Car</a>
+    </section>
+
+
+    <!-- Shown after a reservation is saved on the server -->
+    <section id="done" class="page form-page" hidden>
+      <div class="panel center">
+        <div class="large-icon">✓</div>
+        <h1>Reservation saved!</h1>
+        <p id="confirmationText"></p>
+        <p class="small">Your reservation is saved on the server. You can invite passengers from My Bookings.</p>
+        <a href="#account" data-page="account" class="btn">View My Bookings</a>
+      </div>
+    </section>
+    <!-- Main drivers can invite or remove registered passengers. -->
+    <section id="passengers" class="page form-page" hidden>
+      <a href="#account" data-page="account">← Back to My Bookings</a>
+      <h1>Manage Passengers</h1>
+      <p id="passengerSummary"></p>
+      <div id="passengerList"></div>
+      <form id="inviteForm" class="panel">
+        <label for="passengerEmail">Passenger's registered email</label>
+        <input id="passengerEmail" type="email" maxlength="254" required>
+        <p class="small">The driver and pending invitations count toward vehicle capacity.</p>
+        <button class="btn" type="submit">Send Invitation</button>
+      </form>
+      <p id="passengerMessage" class="message" role="status"></p>
+    </section>
+  </main>
+
+
+  <!-- Project credit -->
+  <footer><div class="container">ConURentals · Created by Jai Patel</div></footer>
+</body>
+</html>
