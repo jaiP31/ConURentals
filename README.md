@@ -6,7 +6,7 @@ ConURentals is a student-focused car rental website. Concordia students can rese
 
 ## Team Members
 
-- Jai Patel (40317600) — Individual project
+- Jai Patel — Individual project
 
 ## Technology Stack
 
